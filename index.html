@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI賃貸スタッフ(仮)|反響対応・物確・入稿を任せられる、不動産会社専用のAI</title>
+<meta name="description" content="賃貸仲介の反響一次対応、物件確認、ポータル入稿、募集図面づくりを、御社の業務フローに合わせて組んだAIが担当します。営業は接客と契約に集中できます。">
+<!-- 計測タグ(Googleタグ / Metaピクセル)はここに設置 -->
+<style>
+:root{
+  --ink:#16302b; --ink-soft:#4a5f5a; --bg:#fbf8f2; --card:#ffffff;
+  --brand:#0f6b57; --brand-deep:#0a4a3d; --accent:#e8742c; --line:#e4ddd0; --tint:#eef5f1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased;padding-bottom:72px}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h1,h2,h3{line-height:1.4;letter-spacing:.02em}
+h2{font-size:clamp(24px,4vw,34px);text-align:center;margin-bottom:12px}
+.lead{text-align:center;color:var(--ink-soft);max-width:680px;margin:0 auto 40px}
+.eyebrow{display:block;text-align:center;color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.18em;margin-bottom:10px}
+.btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;padding:16px 34px;border-radius:999px;box-shadow:0 6px 0 #b9571a;transition:transform .1s,box-shadow .1s;border:0;font-size:17px;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #b9571a}
+.btn small{display:block;font-weight:500;font-size:12px;opacity:.9}
+.note{font-size:12px;color:var(--ink-soft)}
+
+header{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:18px;color:var(--brand-deep);text-decoration:none}
+.logo span{font-size:11px;font-weight:500;color:var(--ink-soft);margin-left:6px}
+header .btn{padding:9px 20px;font-size:14px;box-shadow:0 3px 0 #b9571a}
+
+.hero{background:linear-gradient(160deg,var(--brand-deep),var(--brand) 70%);color:#fff;padding:72px 0 84px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero .tag{display:inline-block;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 14px;font-size:13px;margin-bottom:18px}
+.hero h1{font-size:clamp(24px,3.6vw,40px);margin-bottom:18px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(232,116,44,.75) 62%)}
+.hero p{opacity:.92;margin-bottom:28px}
+.hero .note{color:rgba(255,255,255,.8);margin-top:14px}
+.chat{background:#fff;color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.25);font-size:14px}
+.chat .bar{font-size:12px;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between}
+.msg{border-radius:12px;padding:10px 12px;margin-bottom:10px;max-width:88%}
+.msg.in{background:#f3efe6}
+.msg.out{background:var(--tint);margin-left:auto;border:1px solid #cfe3da}
+.msg b{display:block;font-size:11px;color:var(--brand);margin-bottom:2px}
+.msg.in b{color:var(--ink-soft)}
+.done{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.done span{font-size:11px;background:var(--brand);color:#fff;border-radius:999px;padding:3px 10px}
+
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;font-weight:600}
+.pain::before{content:"";display:block;width:26px;height:4px;background:var(--accent);border-radius:2px;margin-bottom:12px}
+.pain span{display:block;font-weight:400;font-size:14px;color:var(--ink-soft);margin-top:6px}
+.turn{text-align:center;margin-top:44px;font-size:clamp(18px,3vw,24px);font-weight:700}
+.turn em{font-style:normal;color:var(--brand)}
+
+.alt{background:var(--tint)}
+.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.job{background:var(--card);border-radius:16px;padding:24px;border:1px solid #d8e7df}
+.job .no{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.12em}
+.job h3{font-size:19px;margin:4px 0 8px}
+.job p{font-size:15px;color:var(--ink-soft)}
+.job ul{margin-top:10px;padding-left:1.2em;font-size:14px}
+
+.day{max-width:760px;margin:0 auto;border-left:3px solid var(--brand);padding-left:0}
+.slot{position:relative;padding:0 0 26px 28px}
+.slot::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--brand)}
+.slot time{font-weight:800;color:var(--brand)}
+.slot h3{font-size:17px}
+.slot p{font-size:14.5px;color:var(--ink-soft)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:860px;margin:0 auto}
+.side{border-radius:16px;padding:26px;background:var(--card);border:1px solid var(--line)}
+.side.ai{border:2px solid var(--brand)}
+.side h3{font-size:18px;margin-bottom:10px}
+.side.ai h3{color:var(--brand)}
+.side li{list-style:none;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.side li:last-child{border:0}
+
+.price{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
+.pbox h3{font-size:15px;color:var(--ink-soft)}
+.pbox .yen{font-size:26px;font-weight:800;color:var(--brand-deep);margin:6px 0}
+.pbox .yen small{font-size:15px}
+.center{text-align:center;margin-top:36px}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.step{background:var(--card);border-radius:14px;padding:22px 18px;border:1px solid #d8e7df;counter-increment:s}
+.step::before{content:"STEP " counter(s);font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.1em}
+.step h3{font-size:16px;margin:4px 0 6px}
+.step p{font-size:14px;color:var(--ink-soft)}
+
+.faq{max-width:760px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:16px 20px}
+summary{font-weight:700;cursor:pointer;list-style:none;position:relative;padding-right:28px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:-2px;font-size:22px;color:var(--brand)}
+details[open] summary::after{content:"−"}
+details p{margin-top:10px;font-size:15px;color:var(--ink-soft)}
+
+.contact{background:var(--brand-deep);color:#fff}
+.contact .lead{color:rgba(255,255,255,.85)}
+form{max-width:620px;margin:0 auto;background:#fff;color:var(--ink);border-radius:18px;padding:30px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+label:first-child{margin-top:0}
+label i{font-style:normal;background:var(--accent);color:#fff;font-size:11px;border-radius:4px;padding:1px 6px;margin-left:6px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:13px;border:1px solid #cfc7b8;border-radius:8px;font-size:16px;font-family:inherit;background:#fdfcf9}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+.agree{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px}
+.agree input{margin-top:6px}
+form .btn{width:100%;margin-top:22px}
+#formMsg{margin-top:14px;font-size:14px;text-align:center;color:var(--brand-deep);font-weight:700}
+
+footer{padding:36px 0;font-size:13px;color:var(--ink-soft);text-align:center}
+footer p{margin-bottom:4px}
+.fixed{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px;text-align:center}
+.fixed .btn{padding:11px 28px;font-size:15px;box-shadow:0 3px 0 #b9571a;width:100%;max-width:420px}
+
+@media(max-width:760px){
+  section{padding:52px 0}
+  .hero{padding:44px 0 56px}
+  .hero .wrap,.jobs,.split,.price{grid-template-columns:1fr}
+  .pains{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  header .btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">AI賃貸スタッフ<span>(仮称)</span></a>
+    <a class="btn" href="#contact">無料デモを申し込む</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag">賃貸仲介・管理会社のためのAI</span>
+      <h1>反響・物確・入稿。<br><em>店舗の裏方</em>は、AIに任せる。</h1>
+      <p>深夜に届いた反響への一次返信、空室の確認、ポータルへの打ち込み、募集図面づくり。営業の手を止めていた作業を、御社の業務フローに合わせて組んだAIが引き受けます。人は、接客と契約に集中できます。</p>
+      <a class="btn" href="#contact">30分の無料デモを申し込む<small>実際の動きを画面でお見せします</small></a>
+      <p class="note">しつこい営業はしません。まずは見るだけで構いません。</p>
+    </div>
+    <div class="chat" aria-label="AIの対応イメージ">
+      <div class="bar"><span>反響対応のイメージ</span><span>23:42</span></div>
+      <div class="msg in"><b>ポータルからの反響</b>○○マンション 302号室、まだ空いていますか?今週末に内見したいです。</div>
+      <div class="msg out"><b>AIスタッフ</b>お問い合わせありがとうございます。302号室は現在ご紹介可能です。土曜・日曜のご都合の良い時間帯を教えていただけますか。条件の近いお部屋も2件ございますので、あわせてお送りします。</div>
+      <div class="msg out"><b>AIスタッフ → 担当者へ</b>空室を確認し、一次返信を送りました。内見希望は週末。顧客台帳に登録済みです。</div>
+      <div class="done"><span>空室確認</span><span>一次返信</span><span>台帳登録</span><span>担当へ通知</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">PROBLEM</span>
+    <h2>店舗で、こんなことが起きていませんか</h2>
+    <p class="lead">賃貸仲介の現場は、売上に直結しない作業で一日が埋まりがちです。</p>
+    <div class="pains">
+      <div class="pain">夜と定休日の反響を取りこぼす<span>翌朝に返したときには、もう他社で内見が決まっている。</span></div>
+      <div class="pain">物確の電話とサイト巡回で午前が終わる<span>紹介する前の確認だけで、営業の時間が削られていく。</span></div>
+      <div class="pain">入稿が追いつかず、掲載が古い<span>新着を打ち込む人がいない。成約済みの物件が残ったまま。</span></div>
+      <div class="pain">図面づくりが営業の残業になっている<span>帯を替えて、写真を並べて。毎日くり返す単純作業。</span></div>
+      <div class="pain">事務スタッフを募集しても来ない<span>採れても、覚えた頃に辞めてしまう。また一から教える。</span></div>
+      <div class="pain">追客が担当者の記憶まかせ<span>誰に何を提案したか、本人しか分からない。</span></div>
+    </div>
+    <p class="turn">人を増やす前に、<em>作業そのものを手放す</em>方法があります。</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="eyebrow">WHAT IT DOES</span>
+    <h2>AIスタッフに任せられる仕事</h2>
+    <p class="lead">汎用のチャットAIを渡すのではありません。御社が使っているサイト・台帳・連絡手段に合わせて、実際に手を動かすAIを組み上げます。</p>
+    <div class="jobs">
+      <div class="job"><span class="no">01 / 反響対応</span><h3>届いた瞬間に、一次返信まで</h3><p>反響メールを読み取り、物件の空き状況を確認したうえで返信文を作成。顧客台帳にも登録します。</p><ul><li>夜間・定休日も同じ品質で対応</li><li>送信前に人が確認する運用も選べます</li></ul></div>
+      <div class="job"><span class="no">02 / 物件確認・新着監視</span><h3>業者間サイトを横断して確認</h3><p>複数の業者間サイトをまとめて検索し、募集状況と内見方法を整理。条件に合う新着は自動で通知します。</p><ul><li>お客様ごとの希望条件で見張り続ける</li><li>結果は社内チャットやLINEへ</li></ul></div>
+      <div class="job"><span class="no">03 / ポータル入稿</span><h3>選んで、打ち込んで、整える</h3><p>条件に合う物件を選び、ポータルへの入稿作業を進めます。反響の少ない掲載や入力ミスの点検も担当します。</p><ul><li>画像つきでの登録に対応</li><li>掲載枠を無駄にしない入れ替え</li></ul></div>
+      <div class="job"><span class="no">04 / 図面・提案資料</span><h3>自社帯の図面と、提案ページ</h3><p>自社ブランドの募集図面や、お客様ごとの物件比較ページを作成。そのまま送れる形で仕上げます。</p><ul><li>間取り・写真・費用を1枚に</li><li>お客様専用URLで共有</li></ul></div>
+      <div class="job"><span class="no">05 / 追客・内見調整</span><h3>提案を止めない仕組み</h3><p>ヒアリング内容から優先条件を整理し、合う物件が出たら提案。内見の候補日調整まで下準備します。</p></div>
+      <div class="job"><span class="no">06 / 申込の下準備</span><h3>入力は任せ、最後は人が確認</h3><p>申込フォームへの入力を代行します。同意・書類提出・最終送信は必ず人の手に残します。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">A DAY</span>
+    <h2>AIスタッフのいる店舗の一日</h2>
+    <p class="lead">出勤したときには、朝の準備が終わっています。</p>
+    <div class="day">
+      <div class="slot"><time>深夜</time><h3>反響に一次返信</h3><p>閉店後に届いた問い合わせの空室を確認し、返信。内容は担当者に引き継ぎ。</p></div>
+      <div class="slot"><time>朝</time><h3>新着の確認と通知</h3><p>追客中のお客様の条件に合う新着を拾い、担当者ごとにまとめて報告。</p></div>
+      <div class="slot"><time>日中</time><h3>入稿と掲載の手入れ</h3><p>新着物件を入稿し、動きの悪い掲載を点検。営業は接客に出たまま。</p></div>
+      <div class="slot"><time>夕方</time><h3>図面と提案資料</h3><p>翌日の接客に使う図面と比較ページを用意。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="eyebrow">ROLE</span>
+    <h2>AIと人の、役割分担</h2>
+    <p class="lead">人を減らすための仕組みではありません。人にしかできない仕事に時間を戻すための仕組みです。</p>
+    <div class="split">
+      <div class="side ai"><h3>AIスタッフが担当</h3><ul><li>反響の読み取りと一次返信</li><li>空室・内見方法の確認</li><li>ポータル入稿と掲載の点検</li><li>図面・提案ページの作成</li><li>新着の監視と通知</li><li>台帳への記録</li></ul></div>
+      <div class="side"><h3>人が担当</h3><ul><li>来店・内見での接客</li><li>条件交渉とクロージング</li><li>重要事項説明・契約(宅建士)</li><li>申込の最終確認と送信</li><li>クレーム・例外対応の判断</li><li>オーナー・管理会社との関係づくり</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">PRICE</span>
+    <h2>料金</h2>
+    <p class="lead">任せる業務の範囲によって変わります。デモのあと、御社の業務に合わせてお見積りします。</p>
+    <div class="price">
+      <div class="pbox"><h3>初期構築費</h3><p class="yen">個別お見積り</p><p class="note">業務ヒアリング・設計・構築・テスト</p></div>
+      <div class="pbox"><h3>月額運用費</h3><p class="yen">個別お見積り</p><p class="note">運用サポート・調整・改善</p></div>
+    </div>
+    <p class="note center">※ 表示は税別です。AIツール等の利用料が別途かかる場合があります。</p>
+    <div class="center"><a class="btn" href="#contact">自社の場合の費用を聞いてみる</a></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="eyebrow">FLOW</span>
+    <h2>導入までの流れ</h2>
+    <p class="lead">まずは1つの業務から。小さく始めて、任せる範囲を広げていけます。</p>
+    <div class="steps">
+      <div class="step"><h3>無料デモ</h3><p>実際の動きをオンラインでご覧いただきます。</p></div>
+      <div class="step"><h3>業務ヒアリング</h3><p>今の流れと使っているサイト・ツールを伺います。</p></div>
+      <div class="step"><h3>構築・テスト</h3><p>御社の環境で動かし、返信文の言い回しまで調整。</p></div>
+      <div class="step"><h3>稼働・改善</h3><p>運用しながら、任せる業務を増やしていきます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2>よくある質問</h2>
+    <div class="faq" style="margin-top:32px">
+      <details><summary>パソコンに詳しいスタッフがいなくても使えますか?</summary><p>使えます。構築と設定はこちらで行い、日々の操作は報告を確認して指示を出す程度です。</p></details>
+      <details><summary>AIが間違った返信を送ってしまいませんか?</summary><p>送信前に担当者が確認する運用から始められます。慣れてきた業務だけ自動送信に切り替える、といった段階的な設定が可能です。</p></details>
+      <details><summary>今使っているポータルや業者間サイトに対応できますか?</summary><p>デモの際に、ご利用中のサイトとツールを伺ったうえで対応可否をお答えします。各サイトの利用規約の範囲内で設計します。</p></details>
+      <details><summary>契約や重要事項説明もAIが行うのですか?</summary><p>行いません。宅建士の業務や最終判断は人が担当し、AIはその手前の準備と事務作業を受け持ちます。</p></details>
+      <details><summary>お客様の個人情報はどう扱われますか?</summary><p>取り扱う情報の範囲とアクセス権限を導入時に取り決め、必要最小限の情報だけを扱う設計にします。</p></details>
+      <details><summary>1店舗・少人数でも導入できますか?</summary><p>できます。むしろ少人数の店舗ほど、裏方作業を手放す効果が出やすいと考えています。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>まずは、動いているところを見てください</h2>
+    <p class="lead">30分のオンラインデモで、反響対応から入稿までの実際の動きをお見せします。</p>
+    <form id="leadForm" novalidate>
+      <label>会社名・店舗名<i>必須</i><input type="text" name="company" required autocomplete="organization"></label>
+      <label>お名前<i>必須</i><input type="text" name="name" required autocomplete="name"></label>
+      <label>メールアドレス<i>必須</i><input type="email" name="email" required autocomplete="email"></label>
+      <label>電話番号<input type="tel" name="tel" autocomplete="tel"></label>
+      <label>いちばん任せたい業務
+        <select name="interest">
+          <option>反響対応</option><option>物件確認・新着監視</option><option>ポータル入稿</option><option>図面・提案資料</option><option>追客・内見調整</option><option>まだ決めていない</option>
+        </select>
+      </label>
+      <label>ご相談内容<textarea name="message" rows="4"></textarea></label>
+      <label class="agree"><input type="checkbox" name="agree" required><span><a href="#" id="privacyLink">プライバシーポリシー</a>に同意する</span></label>
+      <button class="btn" type="submit">無料デモを申し込む</button>
+      <p id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>運営:AI賃貸スタッフ(仮称)事務局</p>
+    <p>本サービスはAIシステムの構築・運用支援であり、労働者派遣ではありません。</p>
+    <p>© AI賃貸スタッフ(仮称)</p>
+  </div>
+</footer>
+
+<div class="fixed"><a class="btn" href="#contact">30分の無料デモを申し込む</a></div>
+
+<script>
+// 送信先(フォーム受付サービスや自社APIのURL)を設定すると送信が有効になります
+const FORM_ENDPOINT = "";
+const form = document.getElementById("leadForm");
+const msg = document.getElementById("formMsg");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!form.checkValidity()) { msg.textContent = "必須項目の入力と、同意のチェックをお願いします。"; form.reportValidity(); return; }
+  if (!FORM_ENDPOINT) { msg.textContent = "(プレビュー)送信先が未設定のため、送信は行われていません。"; return; }
+  msg.textContent = "送信中です…";
+  try {
+    const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+    if (!res.ok) throw new Error();
+    form.reset();
+    msg.textContent = "お申し込みありがとうございます。担当者よりご連絡します。";
+    // コンバージョン計測イベントはここで発火
+  } catch { msg.textContent = "送信できませんでした。時間をおいて再度お試しください。"; }
+});
+</script>
+</body>
+</html>
